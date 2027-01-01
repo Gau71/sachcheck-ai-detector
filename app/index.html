@@ -1,0 +1,37 @@
+<!DOCTYPE html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>SachCheck AI writing report</title>
+<style>
+:root{--bg:#f4f6f8;--card:#fff;--ink:#17212b;--mut:#5b6875;--line:#d8dfe6;--hl:#a9e4ee;--hl2:#e3f5f8;--acc:#0b6b7d}
+@media(prefers-color-scheme:dark){:root{--bg:#11171c;--card:#1a2229;--ink:#e6ecf1;--mut:#9dabb8;--line:#2f3b45;--hl:#14586a;--hl2:#1b3540;--acc:#6fd0e2}}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 system-ui,sans-serif}
+main{max-width:1120px;margin:auto;padding:24px 16px}h1{font-size:22px;margin:0}header p{margin:2px 0 18px;color:var(--mut)}
+section{background:var(--card);border:1px solid var(--line);border-radius:8px;padding:16px}
+textarea{width:100%;height:190px;border:1px solid var(--line);border-radius:6px;padding:12px;font:inherit;background:transparent;color:inherit;resize:vertical}
+.row{display:flex;gap:10px;align-items:center;flex-wrap:wrap;margin-top:10px}button,label.b{font:inherit;padding:9px 16px;border-radius:6px;border:1px solid var(--acc);cursor:pointer;color:var(--acc);background:none}
+button.p{background:var(--acc);color:var(--card);font-weight:600}button:disabled{opacity:.5}:focus-visible,input:focus-visible+span{outline:2px solid var(--acc);outline-offset:2px}
+#msg{color:var(--mut)}#out{display:grid;grid-template-columns:minmax(0,1fr) 290px;gap:16px;margin-top:16px}#out[hidden]{display:none}
+#doc{white-space:pre-wrap;overflow-wrap:anywhere}#doc .f{background:var(--hl)}#doc .n{background:var(--hl2)}#doc .x{color:var(--mut)}#doc span[tabindex]{cursor:pointer}
+#pct{font-size:52px;font-weight:700;line-height:1.1}aside>*{margin:0 0 14px}aside{align-self:start;position:sticky;top:12px}.k{display:inline-block;width:14px;height:14px;border-radius:3px;vertical-align:-2px;margin-right:6px;border:1px solid var(--line)}
+.w{border-left:3px solid #c98a12;padding-left:10px}.s{font-size:14px;color:var(--mut)}#det{border-top:1px solid var(--line);padding-top:12px}
+@media(max-width:800px){#out{grid-template-columns:minmax(0,1fr)}aside{position:static;order:-1}}
+</style><main><header><h1>SachCheck AI writing report</h1><p>Paste English text or open a paper. Processing stays on this computer.</p></header>
+<section><textarea id="t" aria-label="Text to check" placeholder="Paste at least 300 words for a dependable result"></textarea>
+<div class="row"><button class="p" id="go">Check text</button><label class="b"><input type="file" id="f" accept=".pdf,.docx,.txt,.md" style="position:absolute;opacity:0;width:1px"><span>Open PDF, DOCX or TXT</span></label><span id="msg" role="status"></span></div></section>
+<div id="out" hidden><section id="doc"></section><section><aside><div><div id="pct"></div><div id="sum"></div></div><div id="warn"></div>
+<div class="s"><div><i class="k" style="background:var(--hl)"></i>Flagged as AI-written</div><div><i class="k" style="background:var(--hl2)"></i>Close to the limit, not counted</div><div><i class="k"></i>Not flagged; grey text is not scored</div></div>
+<div id="det" class="s">Select a sentence to see its score.</div><p class="s"><b>This is an estimate, not proof.</b> It can flag human writing and miss AI writing. Do not use it to judge a student or an author.</p></aside></section></div></main>
+<script>
+const $=i=>document.getElementById(i);
+async function send(u,o){$('go').disabled=true;$('msg').textContent='Checking. A full paper can take a minute or two.';
+ try{const r=await fetch(u,o),j=await r.json();if(!r.ok)throw Error(typeof j.detail=='string'?j.detail:'Could not check this text.');show(j);$('msg').textContent=''}
+ catch(e){$('msg').textContent=e.message}$('go').disabled=false}
+$('go').onclick=()=>send('/api/analyze',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({text:$('t').value})});
+$('f').onchange=e=>{if(!e.target.files[0])return;const d=new FormData;d.append('file',e.target.files[0]);send('/api/upload',{method:'POST',body:d});e.target.value=''};
+function show(j){$('out').hidden=false;$('pct').textContent=j.prose_words?(j.percent>0&&j.percent<20?'*%':j.percent+'%'):'n/a';
+ $('sum').textContent=`${j.flagged_words} of ${j.prose_words} prose words are in flagged sentences.`;
+ $('warn').replaceChildren(...j.warnings.map(w=>{const p=document.createElement('p');p.className='w s';p.textContent=w;return p}));
+ const D=$('doc');D.replaceChildren();let e=0;for(const s of j.sentences){if(s.start>e)D.append(/\n/.test(s.gap||'')?s.gap:(s.start-e>1?'\n\n':' '));
+  const x=document.createElement('span');x.textContent=s.raw;e=s.end;
+  if(!s.prose)x.className='x';else{x.className=s.flag?'f':s.score>=.3?'n':'';x.tabIndex=0;
+   x.onclick=x.onfocus=()=>{$('det').textContent=`Score ${Math.round(s.score*100)} of 100 (flagged from 50). Style notes: ${s.tags.join(', ')||'none'}. Notes describe the sentence; they do not decide the score.`}}
+  D.append(x)}}
+</script></html>

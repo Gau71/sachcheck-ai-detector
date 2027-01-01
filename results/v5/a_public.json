@@ -1,0 +1,123 @@
+{
+ "academic_all": {
+  "n_ai": 1750,
+  "n_human": 1500,
+  "auc": 0.96,
+  "recall": 0.733,
+  "fpr": 0.017,
+  "precision": 0.98,
+  "balanced_acc": 0.858
+ },
+ "non_academic_all": {
+  "n_ai": 1997,
+  "n_human": 1499,
+  "auc": 0.895,
+  "recall": 0.63,
+  "fpr": 0.03,
+  "precision": 0.965,
+  "balanced_acc": 0.8
+ },
+ "human_fpr_by_source": {
+  "apt_polish": 0.024,
+  "arxiv_paraphrase": 0.012,
+  "detectrl_academic": 0.028,
+  "detectrl_news": 0.016,
+  "detectrl_webtext": 0.072,
+  "detectrl_wiki": 0.032,
+  "hape_acad": 0.016,
+  "llmtrace_article": 0.028,
+  "llmtrace_factual": 0.012,
+  "llmtrace_news": 0.01,
+  "llmtrace_paper_abstract": 0.032,
+  "llmtrace_question": 0.019,
+  "spans_general": 0.02,
+  "spans_paper": 0.0,
+  "unarxive": 0.016
+ },
+ "ai_recall_by_source": {
+  "apt_polish": 0.396,
+  "arxiv_paraphrase": 0.638,
+  "detectrl_academic": 1.0,
+  "detectrl_academic_refined": 0.696,
+  "detectrl_news": 0.983,
+  "detectrl_news_refined": 0.574,
+  "detectrl_webtext": 0.972,
+  "detectrl_webtext_refined": 0.597,
+  "detectrl_wiki": 0.962,
+  "detectrl_wiki_refined": 0.546,
+  "hape_acad": 0.832,
+  "llmtrace_article": 0.668,
+  "llmtrace_factual": 0.72,
+  "llmtrace_news": 0.615,
+  "llmtrace_paper_abstract": 0.876,
+  "llmtrace_question": 0.761,
+  "spans_general": 0.184,
+  "spans_paper": 0.448
+ },
+ "ai_paragraph_in_real_paper_by_generator": {
+  "gpt-6-luna": [
+   0.528,
+   36
+  ],
+  "claude-opus-5-5": [
+   0.192,
+   26
+  ],
+  "claude-sonnet-5-5": [
+   0.044,
+   90
+  ],
+  "claude-haiku-4-5-20251001": [
+   0.96,
+   50
+  ],
+  "gpt-6.1-sol": [
+   0.75,
+   48
+  ]
+ },
+ "paraphrase_recall_by_generator": {
+  "gpt-oss-120b": [
+   0.744,
+   82
+  ],
+  "gemini-3-flash-preview": [
+   0.948,
+   77
+  ],
+  "claude-haiku-4.5": [
+   0.967,
+   91
+  ],
+  "gpt-5-nano": [
+   0.388,
+   250
+  ]
+ },
+ "full_paper_recall_by_generator": {
+  "Meta-Llama-3-70B-Instruct": [
+   0.917,
+   48
+  ],
+  "Meta-Llama-3-70B": [
+   0.515,
+   33
+  ],
+  "Meta-Llama-3-8B": [
+   0.5,
+   36
+  ],
+  "gpt-4o-mini-2024-07-18": [
+   0.981,
+   54
+  ],
+  "gpt-4o-2024-08-06": [
+   0.979,
+   47
+  ],
+  "Meta-Llama-3-8B-Instruct": [
+   0.938,
+   32
+  ]
+ }
+}

@@ -1,0 +1,125 @@
+{
+ "raw_ai_vs_human": {
+  "n_ai": 746,
+  "n_human": 378,
+  "auc": 0.925,
+  "recall": 0.586,
+  "fpr": 0.045,
+  "precision": 0.963,
+  "balanced_acc": 0.77
+ },
+ "fpr_by_group": {
+  "human/biomedical": [
+   0.077,
+   13
+  ],
+  "human/docs": [
+   0.065,
+   46
+  ],
+  "human/essay": [
+   0.013,
+   78
+  ],
+  "human/jabarian": [
+   0.017,
+   59
+  ],
+  "human/learner": [
+   0.011,
+   88
+  ],
+  "human/old_testset": [
+   0.667,
+   15
+  ],
+  "human/speech": [
+   0.0,
+   79
+  ]
+ },
+ "recall_by_group": {
+  "ai_paraphrase": [
+   0.674,
+   46
+  ],
+  "ai_raw": [
+   0.577,
+   705
+  ],
+  "humanized/cleverhumanizer": [
+   0.188,
+   80
+  ],
+  "humanized/rephrasy": [
+   0.2,
+   60
+  ],
+  "humanized/stealthgpt": [
+   0.206,
+   97
+  ],
+  "humanized/undetectableai": [
+   0.0,
+   1
+  ],
+  "humanized/undetectedgpt": [
+   0.05,
+   60
+  ],
+  "humanized/walterwrites": [
+   0.167,
+   60
+  ],
+  "humanized/writehuman": [
+   0.083,
+   60
+  ]
+ },
+ "recall_raw_ai_by_vendor": {
+  "Google": [
+   0.756,
+   82
+  ],
+  "OpenAI": [
+   0.607,
+   257
+  ],
+  "xAI": [
+   0.375,
+   24
+  ],
+  "Anthropic": [
+   0.434,
+   129
+  ],
+  "Mistral": [
+   0.75,
+   12
+  ],
+  "DeepSeek": [
+   0.533,
+   60
+  ],
+  "Alibaba": [
+   0.757,
+   74
+  ],
+  "Moonshot": [
+   0.667,
+   6
+  ],
+  "Xiaomi": [
+   0.55,
+   20
+  ],
+  "Zhipu": [
+   0.644,
+   45
+  ],
+  "Meta": [
+   0.351,
+   37
+  ]
+ }
+}

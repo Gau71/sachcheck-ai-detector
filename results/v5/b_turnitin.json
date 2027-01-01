@@ -1,0 +1,112 @@
+{
+ "Paper 1 (version A)": {
+  "turnitin_percent": 48,
+  "our_percent": 2,
+  "parts": {
+   "n_ai": 70,
+   "n_human": 75,
+   "auc": 0.677,
+   "recall": 0.071,
+   "fpr": 0.027,
+   "precision": 0.714,
+   "balanced_acc": 0.522
+  },
+  "sentences": {
+   "n_ai": 274,
+   "n_human": 299,
+   "auc": 0.675,
+   "recall": 0.04,
+   "fpr": 0.007,
+   "precision": 0.846,
+   "balanced_acc": 0.517
+  }
+ },
+ "Paper 1 (version B)": {
+  "turnitin_percent": 68,
+  "our_percent": 2,
+  "parts": {
+   "n_ai": 55,
+   "n_human": 19,
+   "auc": 0.511,
+   "recall": 0.073,
+   "fpr": 0.0,
+   "precision": 1.0,
+   "balanced_acc": 0.536
+  },
+  "sentences": {
+   "n_ai": 210,
+   "n_human": 97,
+   "auc": 0.507,
+   "recall": 0.024,
+   "fpr": 0.0,
+   "precision": 1.0,
+   "balanced_acc": 0.512
+  }
+ },
+ "Paper 2": {
+  "turnitin_percent": 58,
+  "our_percent": 2,
+  "parts": {
+   "n_ai": 21,
+   "n_human": 22,
+   "auc": 0.519,
+   "recall": 0.143,
+   "fpr": 0.045,
+   "precision": 0.75,
+   "balanced_acc": 0.549
+  },
+  "sentences": {
+   "n_ai": 100,
+   "n_human": 84,
+   "auc": 0.593,
+   "recall": 0.06,
+   "fpr": 0.0,
+   "precision": 1.0,
+   "balanced_acc": 0.53
+  }
+ },
+ "Paper 3": {
+  "turnitin_percent": 61,
+  "our_percent": 4,
+  "parts": {
+   "n_ai": 44,
+   "n_human": 26,
+   "auc": 0.469,
+   "recall": 0.114,
+   "fpr": 0.077,
+   "precision": 0.714,
+   "balanced_acc": 0.518
+  },
+  "sentences": {
+   "n_ai": 175,
+   "n_human": 107,
+   "auc": 0.487,
+   "recall": 0.034,
+   "fpr": 0.037,
+   "precision": 0.6,
+   "balanced_acc": 0.498
+  }
+ },
+ "ALL_parts_3_sentence": {
+  "n_ai": 190,
+  "n_human": 142,
+  "auc": 0.594,
+  "recall": 0.089,
+  "fpr": 0.035,
+  "precision": 0.773,
+  "balanced_acc": 0.527
+ },
+ "ALL_sentences_context": {
+  "n_ai": 759,
+  "n_human": 587,
+  "auc": 0.608,
+  "recall": 0.037,
+  "fpr": 0.01,
+  "precision": 0.824,
+  "balanced_acc": 0.513
+ },
+ "parts_auc_95ci": [
+  0.531,
+  0.655
+ ]
+}

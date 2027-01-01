@@ -1,0 +1,11 @@
+{
+ "docs": [
+  "Paper 1 (version A)",
+  "Paper 1 (version B)"
+ ],
+ "pairs": 78,
+ "same_verdict": 0.705,
+ "flipped": 23,
+ "balanced_acc_report1_predicts_report2": 0.688,
+ "balanced_acc_report2_predicts_report1": 0.587
+}

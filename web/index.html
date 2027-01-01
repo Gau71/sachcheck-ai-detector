@@ -1,0 +1,128 @@
+<!DOCTYPE html>
+<html lang="hi-Latn"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>SachCheck AI detector</title>
+<meta name="claude:search" content="SachCheck is an AI writing detector, similar to a Turnitin AI report. Paste English text or open a PDF or TXT file and it shows the share of AI-like prose on a long scale, with flagged sentences highlighted and a score for each one. The model runs inside the browser. Labels are in Hinglish, in a grey instrument style with an orange pointer.">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600&display=swap">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#e9eaec,#141517);--card:light-dark(#fff,#1e2023);--ink:light-dark(#0b0b0c,#f0f1f2);--mut:light-dark(#54575c,#a9adb3);--line:light-dark(#b9bcc1,#43474d);--hot:#ff4f00;--hl:light-dark(#ffd0b8,#7a2f0c);--hl2:light-dark(#fff0e8,#3a2419)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 Geist,system-ui,sans-serif;overflow-x:clip}
+header,main,footer{max-width:1240px;margin:auto;padding-inline:max(4vw,16px)}
+header{padding-top:24px}h1{font-size:22px;font-weight:600;margin:0}header p{margin:2px 0 0;color:var(--mut)}
+#read{display:flex;flex-wrap:wrap;align-items:baseline;gap:4px 20px;margin-top:20px}#pct{font-size:clamp(72px,15vw,148px);font-weight:500;line-height:.95;letter-spacing:-.04em;font-variant-numeric:tabular-nums}
+#sum{flex:1 1 260px;max-width:60ch;font-size:17px}
+#scale{position:relative;height:66px;margin:14px 0 22px;border-top:2px solid var(--ink);background:repeating-linear-gradient(90deg,var(--ink) 0 1px,transparent 1px 2%) 0 0/calc(100% - 1px) 9px no-repeat}
+#scale b{position:absolute;white-space:nowrap;top:18px;font-weight:400;font-size:14px;color:var(--mut);transform:translateX(-50%)}#scale b:first-of-type{transform:none}#scale b:last-of-type{left:auto!important;right:0;transform:none}
+#ptr{position:absolute;top:-16px;width:4px;height:52px;margin-left:-2px;background:var(--hot);transition:left .5s}
+#grid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.25fr);gap:20px;align-items:start}
+section{background:var(--card);border-radius:10px;padding:18px}h2{font-size:17px;font-weight:600;margin:0 0 10px}
+textarea{width:100%;height:300px;padding:12px;border:1px solid var(--line);border-radius:6px;background:transparent;color:inherit;font:inherit;resize:vertical}
+.row{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}button,label.b{min-height:44px;padding:9px 16px;border:1px solid var(--line);border-radius:6px;background:none;color:inherit;font:500 16px Geist,system-ui,sans-serif;cursor:pointer;display:inline-flex;align-items:center}
+#go{background:var(--ink);color:var(--bg);border-color:var(--ink)}button:disabled{opacity:.45;cursor:default}:focus-visible,label.b:focus-within{outline:3px solid var(--hot);outline-offset:2px}
+label.b input{position:absolute;opacity:0;width:1px;height:1px}
+#msg{min-height:26px;margin:12px 0 0;color:var(--mut)}#bar{height:6px;background:var(--line);margin-top:6px}#bar i{display:block;height:100%;width:0;background:var(--hot)}[hidden]{display:none!important}
+#doc{white-space:pre-wrap;overflow-wrap:anywhere;max-width:70ch}#doc span{border-radius:2px}#doc .f{background:var(--hl)}#doc .n{background:var(--hl2)}#doc .x{color:var(--mut)}#doc [tabindex]{cursor:pointer}#doc .on{outline:2px solid var(--hot)}
+#det{position:sticky;bottom:0;margin:14px -18px -18px;padding:12px 18px;background:var(--card);border-top:1px solid var(--line);border-radius:0 0 10px 10px;font-size:15px}
+#note{color:var(--mut);font-size:15px;margin:0 0 12px}
+footer{padding-block:30px 44px}footer h2{font-size:22px}table{border-collapse:collapse;width:100%}td,th{text-align:left;padding:9px 10px 9px 0;border-bottom:1px solid var(--line);vertical-align:top;font-weight:400}th{color:var(--mut);font-size:14px}td+td,th+th{width:24%}footer p{max-width:70ch}
+@media(max-width:820px){#grid{grid-template-columns:minmax(0,1fr)}textarea{height:190px}}
+@media(prefers-reduced-motion:reduce){#ptr{transition:none}}
+</style></head><body>
+<header><h1>SachCheck AI detector</h1><p>English research text ke liye. Text aapke browser mein hi rehta hai.</p>
+<div id="read" role="status"><div id="pct">43%</div><div id="sum"></div></div>
+<div id="scale" aria-hidden="true"><b style="left:0">0 human jaisa</b><b style="left:50%">50</b><b style="left:100%">100 AI jaisa</b><div id="ptr" style="left:43%"></div></div></header>
+<main id="grid"><section><h2>Text yahan daliye</h2><textarea id="text" aria-label="Jaanchne wala text"></textarea>
+<div class="row"><button id="go">Jaanch karo</button><label class="b">PDF ya TXT kholo<input id="file" type="file" accept=".pdf,.txt,.md"></label><button id="stop" hidden>Roko</button></div>
+<p id="msg" role="status">Pehli jaanch par 138 MB ka model download hoga. Wi-Fi behtar hai.</p><div id="bar" hidden><i></i></div>
+<h2 style="margin-top:18px">Namune</h2><div class="row" style="margin-top:0"><button data-s="mixed">Mila-jula</button><button data-s="ai">AI ka likha</button><button data-s="human">Human ka likha</button></div></section>
+<section><h2>Report</h2><p id="note"></p><div id="doc"></div><div id="det">Kisi sentence par tap karke uska score dekhiye.</div></section></main>
+<footer><h2>Kitna sahi hai</h2><table><tr><th>Test</th><th>AI pakda</th><th>Human par galat-flag</th></tr>
+<tr><td>Academic text jo training mein nahi tha</td><td>81%</td><td>2.6%</td></tr><tr><td>2026 ke naye AI models (TextSight)</td><td>86%</td><td>5.3%</td></tr><tr><td>4 asli Turnitin reports se milan, sentence level</td><td>50%</td><td>22.5% (Turnitin ke saaf sentences par)</td></tr></table>
+<p><strong>Yeh andaza hai, proof nahi.</strong> Yeh human text ko galat flag kar sakta hai aur AI text chhod sakta hai. Isse kisi student ya author par faisla mat lijiye. Kam se kam 300 words dein. Hindi text par yeh kaam nahi karta, aur humanizer se badla AI text aksar chhoot jaata hai.</p></footer>
+<script type="module">
+import { analyze, tokenizer } from './detector.js';
+const $ = i => document.getElementById(i), PARTS = [0, 1, 2, 3, 4, 5].map(i => `model-0${i}.bin`), SIZE = 138e6;
+const NOTE = {
+  mixed: 'Namuna: pehle 2,782 characters Claude Opus 5.5 ne likhe, baaki US Federal Reserve ki 2019 report ka asli text hai. Dekhiye, model ne shuru ke AI sentences chhod bhi diye.',
+  ai: 'Namuna: yeh poora text Claude ne likha hai.', human: 'Namuna: US Federal Reserve ki 2019 report ka asli text.' };
+let setup, engine, busy = false, stop = false;
+const say = (t, p) => { $('msg').textContent = t; $('bar').hidden = p == null; if (p != null) $('bar').firstChild.style.width = Math.min(100, p * 100) + '%'; };
+
+function show(r, note = '') {
+  const ok = r.words > 0; $('pct').textContent = ok ? r.percent + '%' : '--'; $('ptr').style.left = r.percent + '%'; $('note').textContent = note; $('note').hidden = !note;
+  $('sum').textContent = ok ? `${r.words} prose words mein se ${r.flagged} AI jaise lage.` + (r.words < 300 ? ' 300 se kam words hain, isliye result kachcha hai.' : r.percent > 0 && r.percent < 20 ? ' 20% se kam score par galat flag zyada hote hain.' : '') : 'Poore sentences wala text nahi mila.';
+  $('det').textContent = 'Kisi sentence par tap karke uska score dekhiye.'; $('doc').replaceChildren(); let e = 0;
+  for (const s of r.sents) {
+    if (s.start > e) $('doc').append(r.text.slice(e, s.start)); e = s.end;
+    const x = document.createElement('span'); x.textContent = s.raw; x.className = !s.prose ? 'x' : s.flag ? 'f' : s.score >= .3 ? 'n' : '';
+    if (s.prose) { x.tabIndex = 0; x.onclick = x.onfocus = () => { document.querySelector('.on')?.classList.remove('on'); x.classList.add('on'); $('det').textContent = `Score ${Math.round(s.score * 100)}/100, 50 se flag hota hai. ${s.tags.length ? 'Is sentence mein: ' + s.tags.join(', ') + '. ' : ''}Score aas-paas ke sentences par bhi nirbhar hai.`; }; }
+    $('doc').append(x);
+  }
+}
+async function get(url, tick) {
+  const r = await fetch(url); if (!r.ok) throw Error('Model download nahi hua. Dobara koshish kijiye.');
+  if (!r.body) { const b = new Uint8Array(await r.arrayBuffer()); tick(b.length); return b; }
+  const rd = r.body.getReader(), c = []; let n = 0;
+  for (;;) { const { done, value } = await rd.read(); if (done) break; c.push(value); n += value.length; tick(value.length); }
+  const o = new Uint8Array(n); n = 0; for (const x of c) { o.set(x, n); n += x.length; } return o;
+}
+async function load() {
+  let got = 0; const tick = n => { got += n; say(`Model aa raha hai: ${Math.round(got / 1e6)} / 138 MB`, got / SIZE); };
+  const [{ InferenceSession, Tensor, env }, wasm, tok] = await Promise.all([import('./ort.mjs'), get('ort.wasm', tick), get('tok.json', tick)]);
+  const parts = []; for (const p of PARTS) parts.push(await get(p, tick));
+  const m = new Uint8Array(parts.reduce((a, p) => a + p.length, 0)); let o = 0; for (const p of parts) { m.set(p, o); o += p.length; } parts.length = 0;
+  say('Model shuru ho raha hai', 1); env.wasm.numThreads = 1; env.wasm.wasmBinary = wasm;
+  const s = await InferenceSession.create(m, { executionProviders: ['wasm'] }), enc = tokenizer(JSON.parse(new TextDecoder().decode(tok)));
+  return async t => { const i = enc(t), d = [1, i.length], r = await s.run({ input_ids: new Tensor('int64', BigInt64Array.from(i, BigInt), d), attention_mask: new Tensor('int64', new BigInt64Array(i.length).fill(1n), d) }), l = Object.values(r)[0].data; return l[1] - l[0]; };
+}
+async function run(text, note) {
+  if (busy) return; const n = text.trim().split(/\s+/).filter(Boolean).length;
+  if (n < 30) return say('Kam se kam 30 words daliye. 300 ya zyada behtar hai.');
+  if (n > 30000) return say(`Text bahut lamba hai: ${n} words. Seema 30,000 hai.`);
+  busy = true; stop = false; $('go').disabled = true; $('stop').hidden = false;
+  try {
+    const logit = await (engine ??= load()), t0 = performance.now();
+    const r = await analyze(text, logit, setup.cal, async (i, N) => { const left = Math.round((performance.now() - t0) / i * (N - i) / 1000); say(`Jaanch ${i} / ${N}` + (left > 3 ? `, lagbhag ${left} second baaki` : ''), i / N); await new Promise(f => setTimeout(f)); return !stop; });
+    if (r) { r.text = text; show(r, note); say('Jaanch poori hui.'); $('read').scrollIntoView({ block: 'nearest' }); } else say('Jaanch rok di gayi.');
+  } catch (e) { engine = null; console.error(e); say(/download/.test(e.message) ? e.message : 'Is device par model nahi chala. Computer ke Chrome mein koshish kijiye.'); }
+  busy = false; $('go').disabled = false; $('stop').hidden = true;
+}
+const script = u => new Promise((a, b) => { const s = document.createElement('script'); s.src = u; s.onload = a; s.onerror = b; document.head.append(s); });
+async function pdf(buf) {
+  if (!self.pdfjsLib) { await script('pdf.js'); await script('pdf.worker.js'); }
+  const d = await pdfjsLib.getDocument({ data: buf, isEvalSupported: false }).promise, pages = [];
+  for (let p = 1; p <= d.numPages; p++) {
+    const L = []; let c = null;
+    for (const i of (await (await d.getPage(p)).getTextContent()).items) {
+      const y = i.transform[5], h = i.height || c?.h || 10, x = i.transform[4];
+      if (!c || Math.abs(y - c.y) > h * .6) { c = { y, h, x, t: '' }; L.push(c); } else if (c.end != null && x - c.end > h * .15 && !/\s$/.test(c.t)) c.t += ' ';
+      c.t += i.str; c.end = x + i.width; c.h = Math.max(c.h, i.height);
+    }
+    pages.push(L.filter(l => l.t.trim()));
+  }
+  const key = l => l.t.replace(/\d+/g, '#').trim(), seen = {}; for (const L of pages) for (const k of new Set(L.map(key))) seen[k] = (seen[k] || 0) + 1;
+  let out = '', prev = null;
+  for (const L of pages) { prev = null; for (const l of L) {
+    const t = l.t.trim(); if (seen[key(l)] >= 3) continue;
+    if (/^(?:\d+\.?\s*)?(?:References|REFERENCES|Bibliography)\b/.test(t) && t.length < 30) return out;
+    const gap = prev ? prev.y - l.y : 0, para = !prev ? /[.!?:]$/.test(out) || /^[A-Z\d]/.test(t) && !/[a-z,-]$/.test(out) : gap > l.h * 1.75 || Math.abs(prev.h - l.h) > 1.5 || (gap < 0 && /[.!?:]$/.test(out));
+    if (/[A-Za-z]-$/.test(out) && /^[a-z]/.test(t)) out = out.slice(0, -1) + t; else out += (out ? para ? '\n\n' : ' ' : '') + t; prev = l;
+  } }
+  return out;
+}
+$('go').onclick = () => run($('text').value, Object.entries(setup.samples).find(([, v]) => v.text === $('text').value)?.[0] && NOTE[Object.entries(setup.samples).find(([, v]) => v.text === $('text').value)[0]]);
+$('stop').onclick = () => stop = true;
+$('file').onchange = async e => {
+  const f = e.target.files[0]; e.target.value = ''; if (!f || busy) return; say('File padh raha hoon');
+  try { const t = /\.pdf$/i.test(f.name) ? await pdf(await f.arrayBuffer()) : await f.text(); if (!t.trim()) return say('Is file mein text nahi mila. Scan wali PDF nahi chalegi.'); $('text').value = t; run(t, f.name); }
+  catch (x) { console.error(x); say('Yeh file padhi nahi ja saki.'); }
+};
+setup = await (await fetch('setup.json')).json();
+self.sachcheck = { analyze, pdf, logit: () => engine ??= load(), cal: setup.cal };
+for (const b of document.querySelectorAll('[data-s]')) b.onclick = () => { if (busy) return; const s = setup.samples[b.dataset.s]; $('text').value = s.text; show({ ...s.result, text: s.text }, NOTE[b.dataset.s]); say('Yeh result pehle se nikala hua hai. Khud chalane ke liye Jaanch karo dabaiye.'); };
+const saved = (() => { try { return sessionStorage.getItem('sc-text'); } catch { } })();
+$('text').value = saved || setup.samples.mixed.text; show({ ...setup.samples.mixed.result, text: setup.samples.mixed.text }, NOTE.mixed);
+$('text').oninput = () => { try { sessionStorage.setItem('sc-text', $('text').value); } catch { } };
+self.claude?.hot?.snapshot?.(() => ({ text: $('text').value })); self.claude?.hot?.ready?.(d => { if (d?.text) $('text').value = d.text; });
+</script></body></html>

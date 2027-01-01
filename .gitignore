@@ -1,0 +1,9 @@
+private/
+__pycache__/
+venv/
+data/
+models/*
+!models/onnx/
+models/onnx/*.onnx
+release/
+*.zip

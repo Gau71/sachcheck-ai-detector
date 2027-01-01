@@ -1,0 +1,6 @@
+{
+ "threshold": 1.577468177080152,
+ "temperature": 0.8562466235955565,
+ "target_fpr": 0.015,
+ "source": "public validation human academic text"
+}
